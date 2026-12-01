@@ -13,45 +13,45 @@
 
 const FUND_DATA = {
     // --- Snapshot metadata ---
-    asOf: "2026-11-14",
-    ibkrLastUpdate: "2026-11-14 11:12:52",
+    asOf: "2026-12-01",
+    ibkrLastUpdate: "2026-12-01 20:57:51",
 
     // Wall-clock time this file was regenerated. Always changes, even when the
     // market data does not — so every refresh leaves a commit and `git log`
     // answers "did the weekly job actually run?". Without it, a healthy run on
     // a quiet week is indistinguishable from a job that never fired.
-    generatedAt: "2026-11-14T11:14:21Z",
+    generatedAt: "2026-12-01T21:31:45Z",
 
     // --- Headline figures ---
-    portfolioValue: 1300225.71,   // net liquidation value
-    cash: -566403.39,
-    grossExposure: 3480588.07,    // long + short notional
-    leverage: 2.68,
+    portfolioValue: 1206830.12,   // net liquidation value
+    cash: -142751.79,
+    grossExposure: 4911723.67,    // long + short notional
+    leverage: 4.07,
 
     // --- Performance (time-weighted return, per IBKR) ---
     // The account's performance history begins at inception below;
     // there is no calendar-YTD figure available before that date.
     inceptionDate: "2026-04-27",
-    returnSinceInception: 65.26,
+    returnSinceInception: 53.45,
 
-    mtdReturn: -13.16,
-    mtdWindow: "30 Oct – 14 Nov 2026",
+    mtdReturn: 9.59,
+    mtdWindow: "30 Nov – 1 Dec 2026",
 
     // --- Primary benchmark (used in the homepage banner and stat blocks) ---
     benchmark: {
         name: "S&P 500",
         proxy: "SPY",
-        sinceInception: 5.66,    // 27 Apr close 713.94 -> 13 Nov 754.37
-        calendarYtd: 10.62,     // 31 Dec close 681.92 -> 754.37
+        sinceInception: 3.55,    // 27 Apr close 713.94 -> 1 Dec 739.25
+        calendarYtd: 8.41,     // 31 Dec close 681.92 -> 739.25
     },
 
     // --- Benchmark panel, all measured over the SAME window as the fund ---
     // ETF closes are used as index proxies. Every figure runs from the
     // account's inception date to `asOf`, so the comparison is like-for-like.
     benchmarks: [
-        { name: "S&P 500",      proxy: "SPY", sinceInception: 5.66 },   // 713.94 -> 754.37
-        { name: "Nasdaq 100",   proxy: "QQQ", sinceInception: 2.41 },   // 663.88 -> 679.89
-        { name: "Russell 2000", proxy: "IWM", sinceInception: 0.32 },   // 276.65 -> 277.54
+        { name: "S&P 500",      proxy: "SPY", sinceInception: 3.55 },   // 713.94 -> 739.25
+        { name: "Nasdaq 100",   proxy: "QQQ", sinceInception: 0.93 },   // 663.88 -> 670.03
+        { name: "Russell 2000", proxy: "IWM", sinceInception: -0.39 },   // 276.65 -> 275.58
     ],
 
     // --- Weekly cumulative return path, fund vs benchmarks ---
@@ -97,6 +97,8 @@ history: [
         { date: "2026-10-30", fund:  90.31, spy: 5.85, qqq:  4.01 },
         { date: "2026-11-06", fund:   35.16, spy: 2.99, qqq: -1.17 },
         { date: "2026-11-13", fund:  68.95, spy: 5.66, qqq:  2.41 },
+        { date: "2026-11-20", fund: -10.01, spy: -3.38, qqq: -8.35 },
+        { date: "2026-11-27", fund: 35.83, spy: 2.01, qqq: -1.94 },
     ],
 
     // --- Ticker to company name ---
@@ -114,14 +116,17 @@ history: [
         ALAB:    "Astera Labs",
         AMD:     "Advanced Micro Devices",
         AMZN:    "Amazon",
+        ANT:     "Anthropic",
         APO:     "Apollo Global Management",
         ARM:     "Arm Holdings",
         ASTS:    "AST SpaceMobile",
         AVAV:    "AeroVironment",
         BE:      "Bloom Energy",
+        BFLY:    "Butterfly Network",
         BX:      "Blackstone",
         CBRS:    "Cerebras Systems",
         CEG:     "Constellation Energy",
+        CIFR:    "Cipher Digital",
         COHR:    "Coherent",
         COIN:    "Coinbase Global",
         COST:    "Costco Wholesale",
@@ -133,13 +138,16 @@ history: [
         DDOG:    "Datadog",
         DELL:    "Dell Technologies",
         DOCN:    "DigitalOcean Holdings",
+        FLNC:    "Fluence Energy",
         FSLR:    "First Solar",
         GEV:     "GE Vernova",
         GFS:     "GlobalFoundries",
         GOOG:    "Alphabet",
+        GRRR:    "Gorilla Technology Group",
         HIMS:    "Hims &amp; Hers Health",
         HOOD:    "Robinhood Markets",
         HPE:     "Hewlett Packard Enterprise",
+        IBIT:    "iShares Bitcoin Trust ETF",
         IBKR:    "Interactive Brokers Group",
         INFQ:    "Infleqtion",
         INTC:    "Intel",
@@ -147,10 +155,12 @@ history: [
         IREN:    "IREN",
         JBLU:    "JetBlue Airways",
         KKR:     "KKR &amp; Co",
+        KSS:     "Kohl's",
         KTOS:    "Kratos Defense &amp; Security",
         LHX:     "L3Harris Technologies",
         LMT:     "Lockheed Martin",
         LULU:    "Lululemon Athletica",
+        LYFT:    "Lyft",
         MDB:     "MongoDB",
         META:    "Meta Platforms",
         MP:      "MP Materials",
@@ -172,6 +182,7 @@ history: [
         OSCR:    "Oscar Health",
         PANW:    "Palo Alto Networks",
         PLTR:    "Palantir Technologies",
+        RGTI:    "Rigetti Computing",
         RKLB:    "Rocket Lab",
         ROKU:    "Roku",
         SDGR:    "Schrodinger",
@@ -191,6 +202,7 @@ history: [
         WDC:     "Western Digital",
         WMT:     "Walmart",
         XE:      "X-Energy",
+        XP:      "XP Inc",
     },
 
     // --- Attribution: how the book is positioned right now ---
@@ -203,43 +215,54 @@ history: [
     attribution: {
         // Long book by sector, % of long equity exposure (cash excluded).
         sectorsLong: [
-            { name: "Technology", pct: 47.99 },
-            { name: "Financials", pct: 19.88 },
-            { name: "Industrial", pct: 15.80 },
-            { name: "Healthcare", pct: 5.81 },
-            { name: "Basic Materials", pct: 5.42 },
-            { name: "Utilities", pct: 5.10 },
+            { name: "Technology", pct: 39.56 },
+            { name: "Financials", pct: 21.61 },
+            { name: "Industrial", pct: 10.76 },
+            { name: "Consumer Cyclicals", pct: 7.26 },
+            { name: "Utilities", pct: 4.90 },
+            { name: "Healthcare", pct: 4.88 },
+            { name: "Basic Materials", pct: 4.52 },
+            { name: "Telecomm", pct: 3.78 },
+            { name: "Broad", pct: 2.73 },
         ],
 
         // Short book by sector, % of short equity exposure.
         sectorsShort: [
-            { name: "Technology", pct: 82.48 },
-            { name: "Healthcare", pct: 17.52 },
+            { name: "Technology", pct: 63.46 },
+            { name: "Healthcare", pct: 12.96 },
+            { name: "Consumer Cyclicals", pct: 9.16 },
+            { name: "Industrial", pct: 6.40 },
+            { name: "Financials", pct: 4.73 },
+            { name: "Energy", pct: 3.29 },
         ],
 
         // Net sector exposure (long minus short) as % of NAV — the actual
         // directional bet. A long-only sector pie hides any offsetting shorts.
         netTilt: [
-            { name: "Technology", pct: 47.58 },
-            { name: "Financials", pct: 40.89 },
-            { name: "Industrial", pct: 32.51 },
-            { name: "Basic Materials", pct: 11.15 },
-            { name: "Utilities", pct: 10.48 },
-            { name: "Healthcare", pct: 1.09 },
+            { name: "Financials", pct: 49.18 },
+            { name: "Industrial", pct: 18.55 },
+            { name: "Utilities", pct: 12.74 },
+            { name: "Basic Materials", pct: 11.73 },
+            { name: "Telecomm", pct: 9.83 },
+            { name: "Technology", pct: 9.41 },
+            { name: "Broad", pct: 7.08 },
+            { name: "Consumer Cyclicals", pct: 5.38 },
+            { name: "Energy", pct: -4.84 },
+            { name: "Healthcare", pct: -6.40 },
         ],
 
         // Five largest positions by absolute size, as % of NAV.
         topPositions: [
-            { ticker: "BX", side: "Long", pctNav: 13.28 },
-            { ticker: "UBER", side: "Long", pctNav: 12.52 },
-            { ticker: "NVO", side: "Long", pctNav: 11.95 },
-            { ticker: "AMD", side: "Short", pctNav: 11.62 },
-            { ticker: "KKR", side: "Long", pctNav: 11.31 },
+            { ticker: "BX", side: "Long", pctNav: 14.50 },
+            { ticker: "MRNA", side: "Short", pctNav: 13.83 },
+            { ticker: "KSS", side: "Short", pctNav: 13.47 },
+            { ticker: "PANW", side: "Short", pctNav: 13.18 },
+            { ticker: "UBER", side: "Long", pctNav: 12.86 },
         ],
 
-        equityLongCount: 27,
-        equityShortCount: 5,
-        top5Concentration: 22.67,   // % of gross exposure
+        equityLongCount: 32,
+        equityShortCount: 16,
+        top5Concentration: 16.67,   // % of gross exposure
     },
 
     // --- Cached baselines: fixed history the refresh job must NOT re-fetch ---
@@ -263,32 +286,33 @@ history: [
             "2026-08": 767.05,
             "2026-09": 762.63,
             "2026-10": 755.72,
+            "2026-11": 732.92,
         },
     },
 
     // --- Exposure, straight from get_pa_allocation (reconciles to NAV) ---
     exposure: {
-        long: 2674483.68,
-        short: -806104.40,
-        net: 1868379.28,
-        gross: 3480588.07,
-        cash: -568153.57,
-        longPct: 205.69,
-        shortPct: -62.00,
-        netPct: 143.70,
-        grossPct: 267.69,
-        cashPct: -43.70,
+        long: 3135787.52,
+        short: -1775936.15,
+        net: 1359851.37,
+        gross: 4911723.67,
+        cash: -151090.26,
+        longPct: 259.84,
+        shortPct: -147.16,
+        netPct: 112.68,
+        grossPct: 406.99,
+        cashPct: -12.52,
     },
 
     // --- Risk, derived from IBKR's own daily time-weighted return series ---
     // IBKR exposes no risk-analytics endpoint; these are standard statistics
     // computed on the `cps` series that IBKR itself reports. See AUTOUPDATE.md.
     risk: {
-        maxDrawdown: -48.76,
-        annualizedVol: 106.80,
-        sharpe: 1.25,
+        maxDrawdown: -60.16,
+        annualizedVol: 129.48,
+        sharpe: 0.73,
         sharpeRiskFree: 4.0,
-        tradingDays: 146,
+        tradingDays: 157,
     },
 
     // --- The week's commentary, keyed by week-ending date ---
@@ -303,88 +327,123 @@ history: [
         "2026-10-30": "Up 0.9%, S&P down 0.6%. JBLU +9.0% and KTOS +6.3% led the gains, with ASTS +3.6% helping; INTC -25.1%, CRCL -14.9% and HOOD -10.0% led the drag.",
         "2026-11-06": "Down 29.0%, S&P down 2.7%. MRNA short +16.0% and ASTS -20.7% led the drag, with AAOI -27.8% and NBIS -15.9% also lower; JBLU +29.0% and IONQ +7.0% helped.",
         "2026-11-13": "Up 25.0%, S&P up 2.6%. The MRNA short (-15.1%) and CBRS +17.8% led the gains, with CEG +11.2% and CRWV +11.2% helping; NBIS -13.8%, IONQ -11.6% and IREN -18.9% led the drag.",
+        "2026-11-20": "Down 46.7%, S&P down 8.6%. NVDA -19.3%, ASTS -23.9% and COIN -18.9% led the drag, with all 27 longs held through the week lower; the MRNA short (-8.6%) added back about 1.6 points.",
+        "2026-11-27": "Up 50.9%, S&P up 5.6%. IONQ +20.5%, BX +10.1% and NKE +13.4% led the gains, with 29 of the 30 longs held through the week higher; the MRNA short (+17.3%) cost about 2.4 points.",
     },
 
     // Last refresh's close for each held ticker, so next week has something to
     // measure against. Written every run; read only by the run after it.
     priorPrices: {
-        AAOI: 48.62,
-        ALAB: 216.35,
-        AMD: 521.20,
-        APO: 123.47,
-        ASTS: 31.70,
-        AVAV: 117.00,
-        BX: 119.08,
-        CBRS: 106.00,
-        CEG: 278.20,
-        COIN: 126.08,
-        CRCL: 61.39,
-        CRWV: 51.75,
-        DOCN: 85.99,
-        HOOD: 76.62,
-        IBKR: 81.20,
-        INTC: 58.65,
-        IONQ: 28.52,
-        IREN: 17.68,
-        JBLU: 3.65,
-        KKR: 98.05,
-        KTOS: 33.92,
-        MP: 38.72,
-        MRNA: 218.00,
-        NBIS: 112.80,
-        NOW: 101.67,
-        NVDA: 161.01,
-        NVO: 41.44,
-        ORCL: 123.45,
-        UBER: 69.28,
-        USAR: 8.01,
-        VST: 131.00,
-        XE: 10.91,
+        AAOI: 40.90,
+        ADBE: 234.79,
+        ANT: 91.88,
+        APO: 122.97,
+        ASTS: 26.85,
+        AVAV: 95.78,
+        BE: 163.02,
+        BFLY: 5.79,
+        BX: 121.96,
+        CBRS: 94.24,
+        CEG: 238.10,
+        CIFR: 5.68,
+        COHR: 223.79,
+        COIN: 107.04,
+        CRCL: 49.29,
+        CRWV: 44.15,
+        DOCN: 73.48,
+        FLNC: 5.19,
+        GOOG: 272.44,
+        GRRR: 8.72,
+        HOOD: 67.92,
+        IBIT: 33.86,
+        IBKR: 78.23,
+        INFQ: 7.05,
+        INTC: 57.40,
+        IONQ: 24.97,
+        IREN: 13.61,
+        JBLU: 3.82,
+        KKR: 95.78,
+        KSS: 27.77,
+        KTOS: 30.39,
+        LULU: 108.01,
+        LYFT: 17.85,
+        MP: 35.81,
+        MRNA: 228.64,
+        NBIS: 89.46,
+        NET: 296.79,
+        NKE: 37.32,
+        NOW: 92.80,
+        NVO: 41.07,
+        OSCR: 27.06,
+        PANW: 366.76,
+        RGTI: 8.53,
+        UBER: 66.63,
+        USAR: 6.70,
+        VST: 122.65,
+        XE: 8.31,
+        XP: 16.99,
     },
 
-    // --- Open positions (36) ---
+    // --- Open positions (53) ---
     positions: {
         longs: [
-            { ticker: "BX", quantity: 1450, price: 119.08, pctNav: 13.28 },
-            { ticker: "UBER", quantity: 2350, price: 69.28, pctNav: 12.52 },
-            { ticker: "NVO", quantity: 3750, price: 41.44, pctNav: 11.95 },
-            { ticker: "KKR", quantity: 1500, price: 98.05, pctNav: 11.31 },
-            { ticker: "NVDA", quantity: 800, price: 161.01, pctNav: 9.91 },
-            { ticker: "JBLU", quantity: 35000, price: 3.65, pctNav: 9.83 },
-            { ticker: "ASTS", quantity: 3900, price: 31.70, pctNav: 9.51 },
-            { ticker: "APO", quantity: 1000, price: 123.47, pctNav: 9.50 },
-            { ticker: "NOW", quantity: 1100, price: 101.67, pctNav: 8.60 },
-            { ticker: "COIN", quantity: 850, price: 126.08, pctNav: 8.24 },
-            { ticker: "INTC", quantity: 1700, price: 58.65, pctNav: 7.67 },
-            { ticker: "CBRS", quantity: 900, price: 106.00, pctNav: 7.34 },
-            { ticker: "CRCL", quantity: 1500, price: 61.39, pctNav: 7.08 },
-            { ticker: "KTOS", quantity: 2650, price: 33.92, pctNav: 6.91 },
-            { ticker: "IBKR", quantity: 1100, price: 81.20, pctNav: 6.87 },
-            { ticker: "MP", quantity: 2300, price: 38.72, pctNav: 6.85 },
-            { ticker: "IONQ", quantity: 3100, price: 28.52, pctNav: 6.80 },
-            { ticker: "CEG", quantity: 300, price: 278.20, pctNav: 6.42 },
-            { ticker: "AVAV", quantity: 700, price: 117.00, pctNav: 6.30 },
-            { ticker: "NBIS", quantity: 700, price: 112.80, pctNav: 6.07 },
-            { ticker: "CRWV", quantity: 1500, price: 51.75, pctNav: 5.97 },
-            { ticker: "HOOD", quantity: 1000, price: 76.62, pctNav: 5.89 },
-            { ticker: "AAOI", quantity: 1250, price: 48.62, pctNav: 4.67 },
-            { ticker: "USAR", quantity: 7000, price: 8.01, pctNav: 4.31 },
-            { ticker: "IREN", quantity: 3000, price: 17.68, pctNav: 4.08 },
-            { ticker: "VST", quantity: 400, price: 131.00, pctNav: 4.03 },
-            { ticker: "XE", quantity: 4010, price: 10.91, pctNav: 3.36 },
+            { ticker: "BX", quantity: 1450, price: 120.66, pctNav: 14.50 },
+            { ticker: "UBER", quantity: 2350, price: 66.04, pctNav: 12.86 },
+            { ticker: "NVO", quantity: 3750, price: 40.78, pctNav: 12.67 },
+            { ticker: "OSCR", quantity: 6000, price: 25.25, pctNav: 12.55 },
+            { ticker: "KKR", quantity: 1500, price: 96.28, pctNav: 11.97 },
+            { ticker: "NKE", quantity: 3500, price: 35.33, pctNav: 10.25 },
+            { ticker: "APO", quantity: 1000, price: 123.22, pctNav: 10.21 },
+            { ticker: "ADBE", quantity: 550, price: 223.07, pctNav: 10.17 },
+            { ticker: "GOOG", quantity: 400, price: 296.67, pctNav: 9.83 },
+            { ticker: "INTC", quantity: 1700, price: 62.63, pctNav: 8.82 },
+            { ticker: "CBRS", quantity: 900, price: 116.64, pctNav: 8.70 },
+            { ticker: "LULU", quantity: 1000, price: 103.89, pctNav: 8.61 },
+            { ticker: "CEG", quantity: 400, price: 253.31, pctNav: 8.40 },
+            { ticker: "ASTS", quantity: 3400, price: 29.62, pctNav: 8.34 },
+            { ticker: "NOW", quantity: 1100, price: 90.47, pctNav: 8.25 },
+            { ticker: "HOOD", quantity: 1300, price: 73.80, pctNav: 7.95 },
+            { ticker: "COIN", quantity: 850, price: 109.51, pctNav: 7.71 },
+            { ticker: "MP", quantity: 2300, price: 39.32, pctNav: 7.49 },
+            { ticker: "IONQ", quantity: 3100, price: 27.82, pctNav: 7.14 },
+            { ticker: "IBIT", quantity: 2500, price: 34.18, pctNav: 7.08 },
+            { ticker: "IBKR", quantity: 1100, price: 76.00, pctNav: 6.93 },
+            { ticker: "KTOS", quantity: 2650, price: 31.06, pctNav: 6.82 },
+            { ticker: "CRWV", quantity: 1500, price: 51.09, pctNav: 6.35 },
+            { ticker: "CRCL", quantity: 1500, price: 49.58, pctNav: 6.16 },
+            { ticker: "JBLU", quantity: 19158, price: 3.80, pctNav: 6.02 },
+            { ticker: "NBIS", quantity: 700, price: 103.69, pctNav: 6.01 },
+            { ticker: "AVAV", quantity: 700, price: 102.89, pctNav: 5.97 },
+            { ticker: "AAOI", quantity: 1250, price: 43.97, pctNav: 4.55 },
+            { ticker: "VST", quantity: 400, price: 131.26, pctNav: 4.35 },
+            { ticker: "USAR", quantity: 7000, price: 7.31, pctNav: 4.24 },
+            { ticker: "IREN", quantity: 3000, price: 15.74, pctNav: 3.91 },
+            { ticker: "XE", quantity: 4010, price: 9.43, pctNav: 3.13 },
         ],
         shorts: [
-            { ticker: "AMD", quantity: -290, price: 521.20, pctNav: 11.62 },
-            { ticker: "MRNA", quantity: -650, price: 218.00, pctNav: 10.90 },
-            { ticker: "ORCL", quantity: -1000, price: 123.45, pctNav: 9.49 },
-            { ticker: "ALAB", quantity: -500, price: 216.35, pctNav: 8.32 },
-            { ticker: "DOCN", quantity: -1150, price: 85.99, pctNav: 7.61 },
+            { ticker: "MRNA", quantity: -700, price: 238.50, pctNav: 13.83 },
+            { ticker: "KSS", quantity: -6000, price: 27.09, pctNav: 13.47 },
+            { ticker: "PANW", quantity: -400, price: 397.76, pctNav: 13.18 },
+            { ticker: "ANT", quantity: -1300, price: 110.79, pctNav: 11.93 },
+            { ticker: "CIFR", quantity: -18000, price: 6.86, pctNav: 10.22 },
+            { ticker: "BE", quantity: -500, price: 227.30, pctNav: 9.42 },
+            { ticker: "COHR", quantity: -400, price: 265.96, pctNav: 8.82 },
+            { ticker: "NET", quantity: -300, price: 333.61, pctNav: 8.29 },
+            { ticker: "RGTI", quantity: -10000, price: 9.89, pctNav: 8.19 },
+            { ticker: "XP", quantity: -5000, price: 16.81, pctNav: 6.96 },
+            { ticker: "DOCN", quantity: -1000, price: 83.90, pctNav: 6.95 },
+            { ticker: "GRRR", quantity: -10000, price: 8.07, pctNav: 6.69 },
+            { ticker: "INFQ", quantity: -10000, price: 8.05, pctNav: 6.67 },
+            { ticker: "LYFT", quantity: -4000, price: 17.40, pctNav: 5.77 },
+            { ticker: "BFLY", quantity: -10000, price: 6.32, pctNav: 5.23 },
+            { ticker: "FLNC", quantity: -10000, price: 5.84, pctNav: 4.84 },
         ],
         options: [
-            { ticker: "IREN", contract: "Dec 24 '26 · 14 Put", quantity: 30, price: 1.05, pctNav: 0.24 },
-            { ticker: "DELL", contract: "Dec 18 '26 · 320 Put", quantity: 1, price: 25.59, pctNav: 0.20 },
-            { ticker: "IREN", contract: "Nov 27 '26 · 24 Put", quantity: -50, price: 6.11, pctNav: 2.35 },
-            { ticker: "DELL", contract: "Dec 18 '26 · 400 Put", quantity: -20, price: 72.43, pctNav: 11.14 },
+            { ticker: "CRWV", contract: "Mar 19 '27 · 70 Call", quantity: 20, price: 4.94, pctNav: 0.82 },
+            { ticker: "NVDA", contract: "Jan 15 '27 · 150 Call", quantity: 5, price: 14.98, pctNav: 0.62 },
+            { ticker: "NVDA", contract: "Mar 19 '27 · 150 Call", quantity: 2, price: 20.63, pctNav: 0.34 },
+            { ticker: "DELL", contract: "Dec 18 '26 · 320 Put", quantity: 1, price: 9.43, pctNav: 0.08 },
+            { ticker: "DELL", contract: "Dec 18 '26 · 400 Put", quantity: -15, price: 53.77, pctNav: 6.68 },
         ],
     },
 };
