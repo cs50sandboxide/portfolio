@@ -128,8 +128,10 @@ roughly 200KB and nothing published needs it.
    `r[i] = w[i]/w[i-1] - 1`.
    - `maxDrawdown` — running peak of `w`, worst `w/peak - 1`, × 100.
    - `annualizedVol` — `stdev(r) × sqrt(252) × 100`.
-   - `sharpe` — `(cagr - rf) / vol` where `cagr = w[-1]^(252/n) - 1` and
-     `rf = 0.04`. Record `n` as `risk.tradingDays`.
+   - `sharpe` — `(mean(r) × 252 − rf) / vol`, the annualised mean daily
+     return less the risk-free rate over annualised volatility, with
+     `rf = 0.04` — the same method as the quarterly letters. Record `n`
+     (the number of daily returns) as `risk.tradingDays`.
    `monthlyReturns` is no longer used. The site now shows a **weekly** table
    derived in the browser from `history` — each week is the step between two
    consecutive cumulative points — so there is nothing extra to store or

@@ -310,7 +310,7 @@ history: [
     risk: {
         maxDrawdown: -60.16,
         annualizedVol: 129.48,
-        sharpe: 0.73,
+        sharpe: 1.12,
         sharpeRiskFree: 4.0,
         tradingDays: 157,
     },

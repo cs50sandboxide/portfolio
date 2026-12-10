@@ -602,8 +602,9 @@ function initRisk() {
             "Exposure is reported by Interactive Brokers and reconciles exactly to net liquidation value. " +
             "Drawdown and Sharpe are standard statistics computed on IBKR's own daily time-weighted return " +
             "series, measured over " + r.tradingDays + " trading days since inception — a short sample, so " +
-            "they describe the period rather than predict future results. Annualised volatility over the same " +
-            "window is " + r.annualizedVol.toFixed(0) + "%, reflecting " + FUND_DATA.leverage +
+            "they describe the period rather than predict future results. Sharpe is the annualised mean " +
+            "daily return less the risk-free rate, divided by annualised volatility. Annualised volatility " +
+            "over the same window is " + r.annualizedVol.toFixed(0) + "%, reflecting " + FUND_DATA.leverage +
             "x gross leverage. No return figure on this site is annualised or extrapolated.";
     }
 }
