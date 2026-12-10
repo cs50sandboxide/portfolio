@@ -289,10 +289,9 @@ function initBenchmark() {
         ") using daily closes.";
     FOOTNOTES.growth =
         "What $1,000 invested at inception would be worth, marked at each Friday close from " +
-        dateRange + ". The fund line is pinned to Friday closes, so its final point can sit " +
-        "slightly below the headline return above, which uses the most recent mark. One point " +
-        "is added per weekly refresh — the series grows with the track record rather than " +
-        "being recalculated.";
+        dateRange + ". The last point is the most recent mark, the same one the headline " +
+        "return uses. One point is added per weekly refresh — the series grows with the " +
+        "track record rather than being recalculated.";
 
     initChartToggle();
 }
@@ -309,10 +308,25 @@ const SERIES = [
 const GROWTH_BASE = 1000;
 const GROWTH_MS = 3500;
 
+/* The weekly path is pinned to Friday closes; when the snapshot is later than
+   the last Friday, the charts end on the snapshot itself so the line finishes
+   at the headline figure. The weekly table still uses `history` alone. */
+function chartRows() {
+    const rows = (FUND_DATA.history || []).slice();
+    const last = rows[rows.length - 1];
+    const bm = k => (FUND_DATA.benchmarks || []).find(b => b.proxy === k);
+    if (last && FUND_DATA.asOf > last.date && typeof FUND_DATA.returnSinceInception === "number"
+        && bm("SPY") && bm("QQQ")) {
+        rows.push({ date: FUND_DATA.asOf, fund: FUND_DATA.returnSinceInception,
+                    spy: bm("SPY").sinceInception, qqq: bm("QQQ").sinceInception });
+    }
+    return rows;
+}
+
 function renderGrowth() {
     const wrap = el("benchmarkGrowth");
     if (!wrap || typeof FUND_DATA === "undefined") return;
-    const rows = FUND_DATA.history;
+    const rows = chartRows();
     if (!rows || rows.length < 2) {
         const t = el("chartToggle");
         if (t) t.hidden = true;
@@ -789,7 +803,7 @@ function initFundPlot() {
     const wrap = el("fundPlot");
     if (!wrap || typeof FUND_DATA === "undefined") return;
 
-    const rows = FUND_DATA.history;
+    const rows = chartRows();
     if (!rows || rows.length < 2) { wrap.remove(); return; }
 
     // On a phone the wide field would scale the whole plot — labels included —
